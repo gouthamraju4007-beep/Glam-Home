@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glam @Home Studio 🏡✨</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #fff8f9; color: #333; padding-bottom: 140px; }
+        header { background: linear-gradient(135deg, #d4417d, #ee4c7c); color: white; text-align: center; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        header h2 { font-size: 26px; letter-spacing: 1px; }
+        header p { font-size: 14px; opacity: 0.9; margin-top: 5px; font-weight: 500; }
+        
+        #menu-container { max-width: 600px; margin: 20px auto; padding: 10px; }
+        .menu-status { text-align: center; font-weight: bold; color: #d4417d; margin: 10px 0; font-size: 14px; }
+        .menu-item { background: white; margin-bottom: 15px; padding: 12px; border-radius: 12px; display: flex; align-items: center; box-shadow: 0 4px 8px rgba(0,0,0,0.03); border-left: 5px solid #d4417d; }
+        .service-img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; margin-right: 15px; }
+        .item-details { flex-grow: 1; }
+        .item-details h4 { color: #222; font-size: 16px; margin-bottom: 4px; }
+        .item-details p { color: #666; font-size: 13px; }
+        
+        .add-btn { background-color: #d4417d; color: white; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.3s; }
+        .add-btn.selected { background-color: #2ec4b6; }
+        
+        .booking-section { max-width: 600px; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.03); }
+        .booking-section h3 { color: #d4417d; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #f5f5f5; padding-bottom: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #555; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; font-size: 14px; background-color: #fafafa; }
+        textarea { resize: none; height: 60px; }
+        
+        footer { position: fixed; bottom: 0; left: 0; width: 100%; background: white; padding: 15px 20px; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); border-top: 3px solid #d4417d; z-index: 1000; }
+        .cart-summary { max-width: 600px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .cart-info p { font-size: 13px; color: #666; }
+        .cart-info h4 { color: #d4417d; font-size: 20px; margin-top: 2px; }
+        .confirm-btn { background: linear-gradient(135deg, #0076ff, #0055b3); color: white; border: none; padding: 12px 22px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; box-shadow: 0 4px 12px rgba(0, 118, 255, 0.3); transition: 0.3s; }
+        .confirm-btn:hover { transform: translateY(-2px); }
+
+        .payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-bubble { background: linear-gradient(135deg, #0052d4, #4364f7, #6fb1fc); color: white; padding: 30px; border-radius: 24px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: popUp 0.4s ease; }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-bubble h3 { font-size: 22px; margin-bottom: 10px; }
+        .modal-bubble p { font-size: 14px; opacity: 0.9; margin-bottom: 20px; }
+        .qr-container { background: white; padding: 15px; border-radius: 16px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .qr-container img { display: block; max-width: 180px; height: 180px; }
+        .payment-status { font-weight: bold; margin-bottom: 20px; font-size: 16px; background: rgba(255,255,255,0.2); padding: 8px; border-radius: 30px; }
+        .paid-btn { background-color: #25d366; color: white; border: none; width: 100%; padding: 12px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+        .close-modal { margin-top: 12px; font-size: 13px; color: rgba(255,255,255,0.7); cursor: pointer; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- 🏡 Updated Header to Glam @Home Studio -->
+    <header>
+        <h2>GLAM @HOME STUDIO 🏡✨</h2>
+        <p>Professional Beauty & Hair Services Delivered to Your Doorstep</p>
+    </header>
+
+    <main id="menu-container">
+        <div class="menu-status" id="status-msg">Loading Home Service Menu... Please wait, Mama!</div>
+    </main>
+
+    <section class="booking-section">
+        <h3>👤 Booking Details & Location</h3>
+        
+        <div class="form-group">
+            <label>Service Location Type *</label>
+            <select id="service-type">
+                <option value="Home Service" selected>🏡 Home Service (Beautician comes to your home)</option>
+                <option value="Salon Visit">🏬 Salon Visit (Visit our studio directly)</option>
+            </select>
+        </div>
+
+        <div class="form-group"><label>Full Name *</label><input type="text" id="cust-name" placeholder="Enter your name"></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="cust-phone" placeholder="Enter 10-digit mobile number"></div>
+        <div class="form-group"><label>Address / Home Location *</label><textarea id="cust-address" placeholder="Enter complete home address for delivery"></textarea></div>
+        <div class="form-group"><label>Select Appointment Date *</label><input type="date" id="booking-date"></div>
+        <div class="form-group">
+            <label>Select Time Slot *</label>
+            <select id="booking-slot">
+                <option value="">-- Choose a slot --</option>
+                <option value="10:00 AM - 11:30 AM">10:00 AM - 11:30 AM</option>
+                <option value="12:00 PM - 01:30 PM">12:00 PM - 01:30 PM</option>
+                <option value="02:30 PM - 04:00 PM">02:30 PM - 04:00 PM</option>
+                <option value="04:30 PM - 06:00 PM">04:30 PM - 06:00 PM</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- 🔵 Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="modal-bubble">
+            <h3>Secure UPI Payment</h3>
+            <p>Scan the QR Code via PhonePe, GPay, or Paytm to pay advance</p>
+            <div class="qr-container">
+                <img id="upi-qr" src="" alt="UPI QR Code">
+            </div>
+            <div class="payment-status">Advance Amount: ₹<span id="payable-amount">50</span></div>
+            <button class="paid-btn" onclick="completeOrderFlow()">✅ I Have Paid - Send to WhatsApp</button>
+            <div class="close-modal" onclick="closePaymentModal()">Cancel & Go Back</div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="cart-summary">
+            <div class="cart-info">
+                <p>Selected: <span id="total-items">0</span> | Time: <span id="total-time">0</span> mins</p>
+                <h4>Total: ₹<span id="total-price">0</span></h4>
+            </div>
+            <button class="confirm-btn" onclick="handlePaymentInitiation()">💳 Pay Advance ₹50 & Book Appointment</button>
+        </div>
+    </footer>
+
+    <script>
+        const scriptUrl = "https://script.google.com/macros/s/AKfycbwe65ThDVTOqBtEA5-sRBORdE__5nt9jniBqFWRDxSO6TBjQtW63Wl0kEe22HZy5EYzQw/exec"; 
+        const whatsappNumber = "919392021318"; 
+        const upiId = "Q275124908@ybl"; 
+        const advanceAmount = "50"; 
+
+        const backupMenu = [
+            { id: 1, name: "Eyebrow Threading & Upper Lip", price: 60, time: 10, img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=150" },
+            { id: 2, name: "Classic Haircut & Blow Dry", price: 399, time: 30, img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=150" },
+            { id: 3, name: "Advance Hair Straightening / Layer Cut", price: 599, time: 45, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=150" },
+            { id: 4, name: "Herbal Facial (Glowing Skin)", price: 499, time: 40, img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=150" },
+            { id: 5, name: "Gold Shimmer Facial & Detan", price: 899, time: 50, img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=150" },
+            { id: 6, name: "Full Arms & Half Legs Honey Waxing", price: 350, time: 30, img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=150" },
+            { id: 7, name: "Premium Pedicure & Manicure", price: 599, time: 45, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=150" },
+            { id: 8, name: "Deep Conditioning Hair Spa", price: 699, time: 45, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=150" },
+            { id: 9, name: "Bridal Makeup & Saree Drape (Basic)", price: 2999, time: 90, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=150" }
+        ];
+
+        let parlourMenu = [];
+        let selectedServices = [];
+
+        async function fetchMenu() {
+            const statusMsg = document.getElementById('status-msg');
+            try {
+                const controller = new AbortController();
+                const id = setTimeout(() => controller.abort(), 4000);
+                
+                const response = await fetch(scriptUrl, { signal: controller.signal });
+                clearTimeout(id);
+                
+                parlourMenu = await response.json();
+                if(!parlourMenu || parlourMenu.length === 0) throw new Error("Empty menu");
+                
+                if(statusMsg) statusMsg.style.display = 'none';
+                renderMenu(parlourMenu);
+            } catch (error) {
+                console.log("Sheet fetch timed out. Loading backup menu, Mama!", error);
+                if(statusMsg) statusMsg.innerHTML = "🏡 Home Service Menu Active";
+                parlourMenu = backupMenu;
+                renderMenu(parlourMenu);
+            }
+        }
+
+        function renderMenu(menuData) {
+            const menuContainer = document.getElementById('menu-container');
+            const statusMsg = document.getElementById('status-msg');
+            menuContainer.innerHTML = "";
+            if(statusMsg && statusMsg.innerHTML.includes("Active")) {
+                menuContainer.appendChild(statusMsg);
+            }
+
+            menuData.forEach(service => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'menu-item';
+                itemDiv.innerHTML = `
+                    <img src="${service.img || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=150'}" alt="${service.name}" class="service-img">
+                    <div class="item-details">
+                        <h4>${service.name}</h4>
+                        <p>Price: ₹${service.price} | Duration: ${service.time} mins</p>
+                    </div>
+                    <button class="add-btn" id="btn-${service.id}" onclick="toggleService(${service.id})">Add</button>
+                `;
+                menuContainer.appendChild(itemDiv);
+            });
+        }
+
+        function toggleService(id) {
+            const service = parlourMenu.find(s => s.id === id);
+            const button = document.getElementById(`btn-${id}`);
+            const index = selectedServices.findIndex(s => s.id === id);
+            
+            if (index > -1) {
+                selectedServices.splice(index, 1);
+                button.innerText = "Add";
+                button.classList.remove('selected');
+            } else {
+                selectedServices.push(service);
+                button.innerText = "Remove";
+                button.classList.add('selected');
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            let totalPrice = 0, totalTime = 0;
+            selectedServices.forEach(s => { totalPrice += Number(s.price); totalTime += Number(s.time); });
+            document.getElementById('total-items').innerText = selectedServices.length;
+            document.getElementById('total-price').innerText = totalPrice;
+            document.getElementById('total-time').innerText = totalTime;
+        }
+
+        function handlePaymentInitiation() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const date = document.getElementById('booking-date').value;
+            const slot = document.getElementById('booking-slot').value;
+
+            if (!name || !phone || !address || !date || !slot || selectedServices.length === 0) {
+                alert("Please fill all details and select at least one service, Mama!");
+                return;
+            }
+
+            const upiDeepLink = `upi://pay?pa=${upiId}&pn=GlamHomeStudio&am=${advanceAmount}&cu=INR&tn=BookingAdvance`;
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (isMobile) {
+                window.location.href = upiDeepLink;
+                setTimeout(() => {
+                    completeOrderFlow();
+                }, 2000);
+            } else {
+                openPaymentModal(upiDeepLink);
+            }
+        }
+
+        function openPaymentModal(upiLink) {
+            document.getElementById('payable-amount').innerText = advanceAmount;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiLink)}`;
+            document.getElementById('upi-qr').src = qrUrl;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        async function completeOrderFlow() {
+            const sType = document.getElementById('service-type').value;
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const date = document.getElementById('booking-date').value;
+            const slot = document.getElementById('booking-slot').value;
+            const totalPrice = document.getElementById('total-price').innerText;
+            const totalTime = document.getElementById('total-time').innerText;
+
+            let itemsText = "";
+            selectedServices.forEach((s, i) => { itemsText += `${i + 1}. ${s.name} (₹${s.price})\n`; });
+
+            const orderData = {
+                name: name,
+                phone: phone,
+                address: `[${sType}] ${address}`,
+                date: date,
+                slot: slot,
+                services: itemsText.replace(/\n/g, ", "),
+                total_price: totalPrice,
+                advance_paid: advanceAmount
+            };
+
+            closePaymentModal();
+
+            try {
+                fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+            } catch(e) { console.log("Sheet log bypassed."); }
+
+            const message = `✨ *NEW BOOKING - GLAM @HOME STUDIO* ✨\n\n` +
+                            `📍 *Service Type:* ${sType} 🏡\n` +
+                            `👤 *Customer Name:* ${name}\n📱 *Phone:* ${phone}\n📍 *Address:* ${address}\n\n` +
+                            `📅 *Date:* ${date}\n⏰ *Slot:* ${slot}\n\n` +
+                            `💇‍♀️ *Services Handpicked:* \n${itemsText}\n` +
+                            `⏱️ *Total Duration:* ${totalTime} mins\n` +
+                            `💰 *Total Price:* ₹${totalPrice}\n` +
+                            `💳 *Advance Paid:* ₹${advanceAmount} via UPI ✅\n` +
+                            `💵 *Balance to Pay After Service:* ₹${Number(totalPrice) - Number(advanceAmount)}`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        fetchMenu();
+    </script>
+</body>
+</html>
